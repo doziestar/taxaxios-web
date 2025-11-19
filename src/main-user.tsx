@@ -11,6 +11,7 @@ import { UserDashboard } from '@presentation/features/user/pages/UserDashboard'
 import { UserProfile } from '@presentation/features/user/pages/UserProfile'
 import { LoginPage } from '@presentation/features/auth/pages/LoginPage'
 import { NotFoundPage } from '@presentation/pages/NotFoundPage'
+import { LandingPage } from '@presentation/pages/LandingPage'
 import './index.css'
 
 const queryClient = new QueryClient({
@@ -28,6 +29,7 @@ function UserApp() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/*"
@@ -44,7 +46,6 @@ function UserApp() {
               </ProtectedRoute>
             }
           />
-          <Route path="/" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -5,19 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:landing": "vite --config vite.config.landing.ts",
     "dev:admin": "vite --config vite.config.admin.ts",
     "dev:bank": "vite --config vite.config.bank.ts",
     "dev:company": "vite --config vite.config.company.ts",
     "dev:user": "vite --config vite.config.user.ts",
     "build": "tsc -b && vite build",
+    "build:landing": "tsc -b && vite build --config vite.config.landing.ts",
     "build:admin": "tsc -b && vite build --config vite.config.admin.ts",
     "build:bank": "tsc -b && vite build --config vite.config.bank.ts",
     "build:company": "tsc -b && vite build --config vite.config.company.ts",
     "build:user": "tsc -b && vite build --config vite.config.user.ts",
-    "build:all": "pnpm build:admin && pnpm build:bank && pnpm build:company && pnpm build:user",
+    "build:all": "pnpm build:landing && pnpm build:admin && pnpm build:bank && pnpm build:company && pnpm build:user",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
+    "preview:landing": "vite preview --config vite.config.landing.ts --outDir dist-landing",
     "preview:admin": "vite preview --config vite.config.admin.ts --outDir dist-admin",
     "preview:bank": "vite preview --config vite.config.bank.ts --outDir dist-bank",
     "preview:company": "vite preview --config vite.config.company.ts --outDir dist-company",
@@ -39,7 +42,8 @@
     "tailwind-merge": "^2.6.0",
     "lucide-react": "^0.469.0",
     "date-fns": "^4.1.0",
-    "react-error-boundary": "^4.1.2"
+    "react-error-boundary": "^4.1.2",
+    "react-helmet-async": "^2.0.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

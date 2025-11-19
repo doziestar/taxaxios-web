@@ -4,44 +4,77 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    /* Design System CSS Variables */
+    --color-primary: #0B74FF;
+    --color-primary-hover: #1F96FF;
+    --color-primary-pressed: #0756C2;
+    --color-highlight: #F5B623;
+    --color-supporting-blue: #1F96FF;
+    --color-supporting-cyan: #05C3DD;
+    --color-supporting-green: #1DE28C;
+    
+    --color-background-canvas: #040506;
+    --color-background-panel: #0B0F13;
+    --color-background-card: #141821;
+    --color-background-divider: rgba(255,255,255,0.08);
+    
+    --color-text-primary: #F5F7FB;
+    --color-text-secondary: #C0C6CF;
+    --color-text-tertiary: #8A919E;
+    --color-text-muted: #5D6470;
+    
+    --color-action-destructive: #FF3B30;
+    --color-action-warning: #F5B623;
+    --color-action-positive: #1DE28C;
+    
+    --color-status-pending: #F5B623;
+    --color-status-processed: #1DE28C;
+    --color-status-failed: #FF3B30;
+    --color-status-active: #1DE28C;
+    --color-status-inactive: #5D6470;
+    --color-status-approved: #1DE28C;
+    --color-status-rejected: #FF3B30;
+    --color-status-draft: #8A919E;
+    --color-status-submitted: #0B74FF;
+    
+    --color-tax-paye: #0B74FF;
+    --color-tax-wht: #1F96FF;
+    --color-tax-vat: #05C3DD;
+    --color-tax-nhf: #1DE28C;
+    --color-tax-corporate: #F5B623;
+    --color-tax-pension: #8A919E;
+    
+    --radius-card: 28px;
+    --radius-pill: 999px;
+    --radius-widget: 20px;
+    --radius-button: 24px;
+    --radius-input: 16px;
+    
+    --shadow-card: 0 4px 8px rgba(0,0,0,0.45);
+    --shadow-elevated: 0 12px 40px rgba(0,0,0,0.45);
+    --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.55);
+    
+    --overlay-scrim: rgba(0,0,0,0.6);
+    
+    /* Legacy support */
+    --background: #040506;
+    --foreground: #F5F7FB;
+    --card: #141821;
+    --card-foreground: #F5F7FB;
+    --primary: #0B74FF;
+    --primary-foreground: #FFFFFF;
+    --secondary: #0B0F13;
+    --secondary-foreground: #F5F7FB;
+    --muted: #0B0F13;
+    --muted-foreground: #8A919E;
+    --accent: #141821;
+    --accent-foreground: #F5F7FB;
+    --destructive: #FF3B30;
+    --destructive-foreground: #FFFFFF;
+    --border: rgba(255,255,255,0.08);
+    --input: rgba(255,255,255,0.08);
+    --ring: #0B74FF;
+    --radius: 28px;
   }
 }
 
@@ -49,9 +82,141 @@
   * {
     @apply border-border;
   }
+  
+  html {
+    @apply dark;
+  }
+  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background-canvas text-text-primary;
+    font-family: 'SF Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
+@layer utilities {
+  /* Glass Morphism Effect */
+  .glass-card {
+    @apply bg-background-card/80 backdrop-blur-glass border border-background-divider;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+  }
+  
+  .glass-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  
+  /* Text Styles */
+  .text-title-hero {
+    @apply text-title-hero;
+  }
+  
+  .text-title-h2 {
+    @apply text-title-h2;
+  }
+  
+  .text-title-h5 {
+    @apply text-title-h5;
+  }
+  
+  .text-title-h6 {
+    @apply text-title-h6;
+  }
+  
+  .text-label-xl {
+    @apply text-label-xl;
+  }
+  
+  .text-label-l {
+    @apply text-label-l;
+  }
+  
+  .text-label-m {
+    @apply text-label-m;
+  }
+  
+  .text-label-s {
+    @apply text-label-s;
+  }
+  
+  .text-paragraph-l {
+    @apply text-paragraph-l;
+  }
+  
+  .text-paragraph-m {
+    @apply text-paragraph-m;
+  }
+  
+  .text-paragraph-s {
+    @apply text-paragraph-s;
+  }
+  
+  .text-subheading-xs {
+    @apply text-subheading-xs uppercase;
+  }
+  
+  /* Status Badges */
+  .badge-pending {
+    @apply bg-status-pending/20 text-status-pending border-status-pending/30;
+  }
+  
+  .badge-processed {
+    @apply bg-status-processed/20 text-status-processed border-status-processed/30;
+  }
+  
+  .badge-failed {
+    @apply bg-status-failed/20 text-status-failed border-status-failed/30;
+  }
+  
+  .badge-active {
+    @apply bg-status-active/20 text-status-active border-status-active/30;
+  }
+  
+  .badge-inactive {
+    @apply bg-status-inactive/20 text-status-inactive border-status-inactive/30;
+  }
+  
+  /* Tax Type Badges */
+  .badge-paye {
+    @apply bg-tax-paye/20 text-tax-paye border-tax-paye/30;
+  }
+  
+  .badge-wht {
+    @apply bg-tax-wht/20 text-tax-wht border-tax-wht/30;
+  }
+  
+  .badge-vat {
+    @apply bg-tax-vat/20 text-tax-vat border-tax-vat/30;
+  }
+  
+  .badge-nhf {
+    @apply bg-tax-nhf/20 text-tax-nhf border-tax-nhf/30;
+  }
+  
+  .badge-corporate {
+    @apply bg-tax-corporate/20 text-tax-corporate border-tax-corporate/30;
+  }
+  
+  .badge-pension {
+    @apply bg-tax-pension/20 text-tax-pension border-tax-pension/30;
+  }
+  
+  /* Safe Area Padding */
+  .safe-area {
+    @apply px-safe-area;
+  }
+  
+  /* Card Padding */
+  .card-padding {
+    @apply px-card-padding-x py-card-padding-y;
+  }
+  
+  .card-padding-compact {
+    @apply p-card-compact;
+  }
+}

@@ -11,6 +11,7 @@ import { CompanyDashboard } from '@presentation/features/company/pages/CompanyDa
 import { CompanyDocuments } from '@presentation/features/company/pages/CompanyDocuments'
 import { LoginPage } from '@presentation/features/auth/pages/LoginPage'
 import { NotFoundPage } from '@presentation/pages/NotFoundPage'
+import { LandingPage } from '@presentation/pages/LandingPage'
 import './index.css'
 
 const queryClient = new QueryClient({
@@ -28,6 +29,7 @@ function CompanyApp() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/*"
@@ -44,7 +46,6 @@ function CompanyApp() {
               </ProtectedRoute>
             }
           />
-          <Route path="/" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

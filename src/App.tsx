@@ -22,6 +22,13 @@ import { UserProfile } from '@presentation/features/user/pages/UserProfile'
 // Auth routes
 import { LoginPage } from '@presentation/features/auth/pages/LoginPage'
 import { NotFoundPage } from '@presentation/pages/NotFoundPage'
+import { LandingPage } from '@presentation/pages/LandingPage'
+import { TaxCalculatorPage } from '@presentation/pages/TaxCalculatorPage'
+import { PricingPage } from '@presentation/pages/PricingPage'
+import { FeaturesPage } from '@presentation/pages/FeaturesPage'
+import { AboutPage } from '@presentation/pages/AboutPage'
+import { ContactPage } from '@presentation/pages/ContactPage'
+import { FAQPage } from '@presentation/pages/FAQPage'
 
 function App() {
   return (
@@ -29,7 +36,14 @@ function App() {
       <AuthProvider>
         <Routes>
           {/* Public routes */}
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/calculator" element={<TaxCalculatorPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FAQPage />} />
 
           {/* Admin routes */}
           <Route
@@ -95,8 +109,7 @@ function App() {
             }
           />
 
-          {/* Root redirect */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          {/* 404 */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AuthProvider>

@@ -11,6 +11,7 @@ import { AdminDashboard } from "@presentation/features/admin/pages/AdminDashboar
 import { AdminUsers } from "@presentation/features/admin/pages/AdminUsers";
 import { LoginPage } from "@presentation/features/auth/pages/LoginPage";
 import { NotFoundPage } from "@presentation/pages/NotFoundPage";
+import { LandingPage } from "@presentation/pages/LandingPage";
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -28,6 +29,7 @@ function AdminApp() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/*"
@@ -47,7 +49,6 @@ function AdminApp() {
               </ProtectedRoute>
             }
           />
-          <Route path="/" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

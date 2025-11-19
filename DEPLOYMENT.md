@@ -18,17 +18,18 @@ This creates a single `dist/` folder with all roles accessible via routing.
 
 ### Option 2: Separate Deployments (Recommended for Scale)
 
-Deploy each role as a separate application:
+Deploy each role and the landing page as separate applications:
 
 ```bash
 # Build all separately
 pnpm build:all
 
 # Or build individually
-pnpm build:admin   # Creates dist-admin/
-pnpm build:bank    # Creates dist-bank/
-pnpm build:company # Creates dist-company/
-pnpm build:user    # Creates dist-user/
+pnpm build:landing  # Creates dist-landing/ (public landing page)
+pnpm build:admin    # Creates dist-admin/
+pnpm build:bank     # Creates dist-bank/
+pnpm build:company  # Creates dist-company/
+pnpm build:user     # Creates dist-user/
 ```
 
 **Use Case**:
@@ -41,17 +42,18 @@ pnpm build:user    # Creates dist-user/
 
 ## Separate Deployment Structure
 
-Each role gets its own:
+Each role and the landing page gets its own:
 
-- **Entry point**: `main-{role}.tsx`
-- **HTML file**: `index-{role}.html`
-- **Build config**: `vite.config.{role}.ts`
-- **Output directory**: `dist-{role}/`
+- **Entry point**: `main-{role}.tsx` or `main-landing.tsx`
+- **HTML file**: `index-{role}.html` or `index-landing.html`
+- **Build config**: `vite.config.{role}.ts` or `vite.config.landing.ts`
+- **Output directory**: `dist-{role}/` or `dist-landing/`
 
 ### Build Outputs
 
 ```
 app/
+├── dist-landing/    # Landing page build (public)
 ├── dist-admin/      # Admin portal build
 ├── dist-bank/       # Bank portal build
 ├── dist-company/    # Company portal build
@@ -71,6 +73,9 @@ Access at `http://localhost:3000` with all routes available.
 ### Separate Role Development
 
 ```bash
+# Landing page (public)
+pnpm dev:landing    # Runs on port 3001
+
 # Admin portal
 pnpm dev:admin      # Runs on port 3000
 
@@ -84,13 +89,17 @@ pnpm dev:company    # Runs on port 3000
 pnpm dev:user       # Runs on port 3000
 ```
 
-**Note**: Each dev server uses port 3000. Run one at a time, or configure different ports in each vite config.
+**Note**:
+
+- Landing page runs on port **3001** (separate from other portals)
+- Other portals use port 3000. Run one at a time, or configure different ports in each vite config.
 
 ## Deployment Examples
 
 ### Example 1: Separate Subdomains
 
 ```
+taxaxios.com         → dist-landing/ (public landing page)
 admin.taxaxios.com   → dist-admin/
 bank.taxaxios.com    → dist-bank/
 company.taxaxios.com → dist-company/
@@ -103,6 +112,12 @@ app.taxaxios.com     → dist-user/
 server {
     listen 80;
     server_name taxaxios.com;
+
+    # Landing page (public)
+    location = / {
+        alias /var/www/dist-landing;
+        try_files /index.html =404;
+    }
 
     location /admin {
         alias /var/www/dist-admin;
@@ -119,7 +134,7 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    location / {
+    location /user {
         alias /var/www/dist-user;
         try_files $uri $uri/ /index.html;
     }
@@ -130,22 +145,27 @@ server {
 
 Create separate projects:
 
-1. **Admin Project**
+1. **Landing Page Project** (Public)
+
+   - Build command: `pnpm build:landing`
+   - Output directory: `dist-landing`
+
+2. **Admin Project**
 
    - Build command: `pnpm build:admin`
    - Output directory: `dist-admin`
 
-2. **Bank Project**
+3. **Bank Project**
 
    - Build command: `pnpm build:bank`
    - Output directory: `dist-bank`
 
-3. **Company Project**
+4. **Company Project**
 
    - Build command: `pnpm build:company`
    - Output directory: `dist-company`
 
-4. **User Project**
+5. **User Project**
    - Build command: `pnpm build:user`
    - Output directory: `dist-user`
 

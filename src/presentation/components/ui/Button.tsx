@@ -11,22 +11,33 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         className={cn(
-          'inline-flex items-center justify-center rounded-md font-medium transition-colors',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+          'inline-flex items-center justify-center font-medium transition-all duration-200',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-canvas',
           'disabled:pointer-events-none disabled:opacity-50',
           {
-            'bg-primary text-primary-foreground hover:bg-primary/90': variant === 'default',
-            'bg-destructive text-destructive-foreground hover:bg-destructive/90':
+            // Primary - Cobalt filled pill
+            'bg-primary text-primary-foreground rounded-button h-14 px-6 shadow-elevated hover:bg-primary-hover hover:shadow-card-hover active:bg-primary-pressed':
+              variant === 'default',
+            // Destructive
+            'bg-actions-destructive text-white rounded-button h-14 px-6 hover:bg-actions-destructive/90':
               variant === 'destructive',
-            'border border-input bg-background hover:bg-accent hover:text-accent-foreground':
+            // Outline - Ghost with border
+            'border border-primary text-primary bg-transparent rounded-button h-14 px-6 hover:bg-primary/10':
               variant === 'outline',
-            'bg-secondary text-secondary-foreground hover:bg-secondary/80': variant === 'secondary',
-            'hover:bg-accent hover:text-accent-foreground': variant === 'ghost',
-            'text-primary underline-offset-4 hover:underline': variant === 'link',
-            'h-10 px-4 py-2': size === 'default',
-            'h-9 rounded-md px-3': size === 'sm',
-            'h-11 rounded-md px-8': size === 'lg',
-            'h-10 w-10': size === 'icon',
+            // Secondary
+            'bg-background-panel text-text-primary rounded-button h-14 px-6 hover:bg-background-card':
+              variant === 'secondary',
+            // Ghost
+            'text-text-primary rounded-button h-14 px-6 hover:bg-background-card':
+              variant === 'ghost',
+            // Link
+            'text-primary underline-offset-4 hover:underline p-0 h-auto':
+              variant === 'link',
+            // Sizes
+            'h-10 px-4 text-label-m': size === 'sm',
+            'h-14 px-6 text-label-l': size === 'default',
+            'h-16 px-8 text-label-xl': size === 'lg',
+            'h-11 w-11 p-0': size === 'icon',
           },
           className,
         )}
@@ -38,4 +49,3 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 )
 
 Button.displayName = 'Button'
-
