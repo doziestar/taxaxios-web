@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { Card } from '@presentation/components/ui/Card'
 import { Input } from '@presentation/components/ui/Input'
 import { Button } from '@presentation/components/ui/Button'
@@ -115,7 +114,7 @@ export function ContactPage() {
 
             {/* Contact Info */}
             <div className="space-y-6">
-              {contactInfo.map((info, index) => {
+              {contactInfo.map((info) => {
                 const Icon = info.icon
                 return (
                   <Card key={info.title} variant="hover" className="card-padding">

@@ -9,6 +9,11 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-landing
+dist-admin
+dist-bank
+dist-company
+dist-user
 dist-ssr
 *.local
 

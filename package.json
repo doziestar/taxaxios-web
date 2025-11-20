@@ -11,6 +11,7 @@
     "dev:company": "vite --config vite.config.company.ts",
     "dev:user": "vite --config vite.config.user.ts",
     "build": "tsc -b && vite build",
+    "build:analyze": "tsc -b && vite build --mode analyze",
     "build:landing": "tsc -b && vite build --config vite.config.landing.ts",
     "build:admin": "tsc -b && vite build --config vite.config.admin.ts",
     "build:bank": "tsc -b && vite build --config vite.config.bank.ts",

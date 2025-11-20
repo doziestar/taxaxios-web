@@ -1,6 +1,6 @@
-import { ErrorBoundaryFallbackProps } from 'react-error-boundary'
+import { FallbackProps } from 'react-error-boundary'
 
-export function ErrorFallback({ error, resetErrorBoundary }: ErrorBoundaryFallbackProps) {
+export function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
       <div className="text-center space-y-4 p-8">

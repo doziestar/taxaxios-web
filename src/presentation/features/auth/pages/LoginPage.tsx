@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@infrastructure/auth/AuthProvider'
 import { Button } from '@presentation/components/ui/Button'
 import { Card } from '@presentation/components/ui/Card'
+import { LandingHeader } from '@presentation/components/LandingHeader'
+import { LandingFooter } from '@presentation/components/LandingFooter'
+import { FileText } from 'lucide-react'
 
 export function LoginPage() {
   const [email, setEmail] = useState('')
@@ -31,9 +34,16 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
-      <Card className="w-full max-w-md p-8">
-        <h1 className="text-2xl font-bold text-center mb-6">TaxAxios</h1>
+    <div className="min-h-screen bg-background-canvas flex flex-col">
+      <LandingHeader />
+      <div className="flex-1 flex items-center justify-center py-12 px-4">
+        <Card className="w-full max-w-md card-padding">
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <div className="flex h-12 w-12 items-center justify-center rounded-widget bg-primary text-primary-foreground">
+              <FileText className="h-6 w-6" />
+            </div>
+            <h1 className="text-title-h2 text-text-primary">TaxAxios</h1>
+          </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
             <div className="p-3 bg-destructive/10 text-destructive rounded-md text-sm">
@@ -71,8 +81,18 @@ export function LoginPage() {
           <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading ? 'Logging in...' : 'Login'}
           </Button>
+          <div className="mt-4 text-center">
+            <p className="text-paragraph-s text-text-tertiary">
+              Don't have an account?{' '}
+              <Link to="/" className="text-primary hover:underline">
+                Get Started
+              </Link>
+            </p>
+          </div>
         </form>
-      </Card>
+        </Card>
+      </div>
+      <LandingFooter />
     </div>
   )
 }

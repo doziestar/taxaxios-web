@@ -6,7 +6,6 @@ import {
   Users,
   FileText,
   CreditCard,
-  Building2,
   User as UserIcon,
 } from 'lucide-react'
 

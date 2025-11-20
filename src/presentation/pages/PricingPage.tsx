@@ -3,6 +3,8 @@ import { Card } from '@presentation/components/ui/Card'
 import { Button } from '@presentation/components/ui/Button'
 import { Badge } from '@presentation/components/ui/Badge'
 import { SEO } from '@shared/components/SEO'
+import { LandingHeader } from '@presentation/components/LandingHeader'
+import { LandingFooter } from '@presentation/components/LandingFooter'
 import { Check, ArrowRight } from 'lucide-react'
 
 export function PricingPage() {
@@ -66,8 +68,10 @@ export function PricingPage() {
         description="Flexible pricing plans for businesses of all sizes. Start free or choose a plan that scales with your needs."
         keywords={['pricing', 'plans', 'subscription', 'enterprise', 'free trial']}
       />
-      <div className="min-h-screen bg-background-canvas py-12">
-        <div className="container mx-auto safe-area">
+      <div className="min-h-screen bg-background-canvas flex flex-col">
+        <LandingHeader />
+        <div className="flex-1 py-12">
+          <div className="container mx-auto safe-area px-4">
           {/* Header */}
           <div className="mb-16 text-center">
             <h1 className="text-title-h2 text-text-primary">Simple, Transparent Pricing</h1>
@@ -78,8 +82,8 @@ export function PricingPage() {
           </div>
 
           {/* Pricing Cards */}
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3">
-            {plans.map((plan, index) => (
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+            {plans.map((plan) => (
               <Card
                 key={plan.name}
                 variant={plan.popular ? 'elevated' : 'hover'}
@@ -161,7 +165,9 @@ export function PricingPage() {
               </div>
             </div>
           </Card>
+          </div>
         </div>
+        <LandingFooter />
       </div>
     </>
   )

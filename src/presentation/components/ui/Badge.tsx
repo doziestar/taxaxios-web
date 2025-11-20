@@ -31,12 +31,10 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
           {
             // Status variants
             'badge-pending': variant === 'pending',
-            'badge-processed': variant === 'processed',
-            'badge-failed': variant === 'failed',
+            'badge-processed': variant === 'processed' || variant === 'approved',
+            'badge-failed': variant === 'failed' || variant === 'rejected',
             'badge-active': variant === 'active',
             'badge-inactive': variant === 'inactive',
-            'badge-processed': variant === 'approved',
-            'badge-failed': variant === 'rejected',
             'bg-status-draft/20 text-status-draft border-status-draft/30': variant === 'draft',
             'bg-status-submitted/20 text-status-submitted border-status-submitted/30':
               variant === 'submitted',
